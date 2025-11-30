@@ -1,0 +1,27 @@
+<%- include("../header") %>
+
+<div class="section-box">
+
+    <h1>Add Movie</h1>
+
+    <form action="/movies/create" method="POST">
+
+        <label>Title</label>
+        <input type="text" name="title" placeholder="Movie Title" required>
+
+        <label>Genre</label>
+        <input type="text" name="genre" placeholder="Genre" required>
+
+        <label>Year</label>
+        <input type="number" name="year" placeholder="Year" required>
+
+        <label>Status</label>
+        <select name="status" required>
+            <option value="Watching">Watching</option>
+            <option value="Completed">Completed</option>
+            <option value="Want to Watch">Want to Watch</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Dropped">Dropped</option>
+        </select>
+
+        <button class="btn-pink" style="margin-top:15px;">Add Movie</button>

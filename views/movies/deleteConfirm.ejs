@@ -1,0 +1,11 @@
+<%- include("../header") %>
+
+<h2>Are you sure you want to delete <%= movie.title %>?</h2>
+
+<form action="/movies/delete/<%= movie._id %>" method="POST">
+    <button class="btn-pink">Yes Delete</button>
+</form>
+
+<a href="/movies" class="btn-pink">Cancel</a>
+
+<%- include("../footer") %>

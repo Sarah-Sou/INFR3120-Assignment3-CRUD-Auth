@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Watchlist</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header>
+    <h1>MOVIE WATCHLIST</h1>
+
+    <nav class="navbar">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/movies" class="nav-link">View Movies</a>
+        <a href="/movies/create" class="nav-link">Add Movie</a>
+
+        <% if (!user) { %>
+            <!-- Show login options when NOT logged in -->
+            <a href="/auth/google" class="nav-link">Login with Google</a>
+            <a href="/auth/github" class="nav-link">Login with GitHub</a>
+        <% } else { %>
+            <!-- Show name + logout when logged in -->
+            <span class="nav-user">Hi, <%= user.displayName %></span>
+            <a href="/auth/logout" class="nav-link">Logout</a>
+        <% } %>
+    </nav>
+</header>

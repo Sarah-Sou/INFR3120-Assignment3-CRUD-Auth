@@ -1,0 +1,18 @@
+<%- include("../header") %>
+
+<h1>All Movies</h1>
+
+<a href="/movies/create" class="btn-pink">Add Movie</a>
+
+<ul>
+  <% movies.forEach(movie => { %>
+    <li>
+      <%= movie.title %> - <%= movie.genre %>
+      <a href="/movies/edit/<%= movie._id %>">Edit</a>
+      <a href="/movies/delete/<%= movie._id %>">Delete</a>
+      <p><strong>Status:</strong> <%= movie.status %></p>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include("../footer") %>

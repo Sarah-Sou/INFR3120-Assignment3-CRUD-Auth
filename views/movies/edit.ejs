@@ -1,0 +1,28 @@
+<%- include("../header") %>
+
+<h1>Edit Movie</h1>
+
+<form action="/movies/edit/<%= movie._id %>" method="POST">
+
+    <label>Title</label>
+    <input name="title" value="<%= movie.title %>" required>
+
+    <label>Genre</label>
+    <input name="genre" value="<%= movie.genre %>" required>
+
+    <label>Year</label>
+    <input name="year" value="<%= movie.year %>" required>
+
+    <label>Status</label>
+    <select name="status" required>
+        <option value="Watching" <%= movie.status === "Watching" ? "selected" : "" %>>Watching</option>
+        <option value="Completed" <%= movie.status === "Completed" ? "selected" : "" %>>Completed</option>
+        <option value="Want to Watch" <%= movie.status === "Want to Watch" ? "selected" : "" %>>Want to Watch</option>
+        <option value="On Hold" <%= movie.status === "On Hold" ? "selected" : "" %>>On Hold</option>
+        <option value="Dropped" <%= movie.status === "Dropped" ? "selected" : "" %>>Dropped</option>
+    </select>
+
+    <button class="btn-pink">Update</button>
+</form>
+
+<%- include("../footer") %>
